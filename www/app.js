@@ -22,7 +22,7 @@ function resetTasbeeh() {
   localStorage.setItem("count", count);
 }
 
-// الأذكار (ضيف عليها بنفسك)
+// الأذكار
 const azkar = {
   "أذكار الصباح": [
     { text: "أصبحنا وأصبح الملك لله", times: 1 },
@@ -32,9 +32,9 @@ const azkar = {
     { text: "أمسينا وأمسى الملك لله", times: 1 }
   ],
   "أذكار الصلاة": [
-    { text: "أستغفر الله", times: 3 } 
-  ]
-  أذكار النوم": [
+    { text: "أستغفر الله", times: 3 }
+  ],
+  "أذكار النوم": [
     { text: "باسمك اللهم أموت وأحيا", times: 1 }
   ]
 };
@@ -59,12 +59,3 @@ function showCategory(name) {
     listEl.appendChild(box);
   });
 }
-
-const listEl = document.getElementById("azkarList");
-azkar.forEach(z => {
-  const box = document.createElement("div");
-  box.className = "zekr";
-  box.innerHTML = z.text + "<br>التكرار: " + z.times;
-  listEl.appendChild(box);
-});
-ط
