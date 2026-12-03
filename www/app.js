@@ -1,8 +1,20 @@
 // التنقل بين الصفحات
+let current = "home";
+
 function show(id) {
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.getElementById(id).classList.add("active");
   document.getElementById("back").style.display = id === "home" ? "none" : "block";
+  current = id;
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  if (current === "azkarView") {
+    show("azkar");
+  } else {
+    show("home");
+  }
 }
 
 // المسبحة (بتتحفظ في الموبايل)
@@ -58,4 +70,5 @@ function showCategory(name) {
     box.innerHTML = z.text + "<br>التكرار: " + z.times;
     listEl.appendChild(box);
   });
+  show("azkarView");
 }
