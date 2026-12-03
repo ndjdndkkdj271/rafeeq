@@ -17,3 +17,8 @@ main { padding: 16px; }
 #back { top: 12px; right: 12px; bottom: auto; left: auto; }
 .prayerRow { display: flex; justify-content: space-between; background: #1b6b4f; border-radius: 12px; padding: 14px 18px; margin: 10px 0; font-size: 19px; }
 #cityInput { padding: 12px; font-size: 17px; border: none; border-radius: 10px; width: 80%; margin: 10px 0; text-align: center; }
+.surahCard { font-size: 18px; padding: 14px; }
+.quranText { text-align: right; font-size: 21px; line-height: 2.2; background: #14213d; border-radius: 12px; padding: 16px; margin: 12px 0; }
+.ayahNum { color: #d4a93c; font-size: 18px; }
+audio { width: 100%; margin: 10px 0; }
+.credit { font-size: 13px; color: #aaa; }
