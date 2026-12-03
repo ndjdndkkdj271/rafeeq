@@ -11,3 +11,6 @@ main { padding: 16px; }
 #back { display: none; position: fixed; bottom: 16px; left: 16px; padding: 12px 18px; border: none; border-radius: 10px; background: #d4a93c; font-size: 16px; }
 .zekr { background: #1b6b4f; border-radius: 12px; padding: 16px; margin: 12px 0; font-size: 18px; line-height: 1.8; }
 .zekr button { margin-top: 8px; padding: 8px 16px; border: none; border-radius: 8px; }
+.zekr { position: relative; padding-left: 70px; text-align: right; }
+.counter { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: none; background: #d4a93c; color: #000; font-size: 16px; }
+.counter.done { background: #2e9e6b; color: #fff; }
