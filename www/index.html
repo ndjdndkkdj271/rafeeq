@@ -32,7 +32,11 @@
   </section>
 
   <section id="quran" class="page">
-    <p>قريباً: قراءة القرآن</p>
+    <div id="surahList"></div>
+  </section>
+
+  <section id="quranView" class="page">
+    <div id="quranViewBody"></div>
   </section>
 
   <section id="prayer" class="page">
@@ -42,6 +46,7 @@
 
 <button id="back" onclick="goBack()">→</button>
 <script>document.write('<script src="app.js?t=' + Date.now() + '"><\/script>');</script>
+<script>document.write('<script src="quran.js?t=' + Date.now() + '"><\/script>');</script>
 <script>document.write('<script src="prayer.js?t=' + Date.now() + '"><\/script>');</script>
 </body>
 </html>
