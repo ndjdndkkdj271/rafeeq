@@ -98,3 +98,24 @@ function showCategory(name) {
   });
   show("azkarView");
 }
+
+// تحديث تلقائي لما التطبيق يتغير
+function checkUpdate() {
+  const sig = localStorage.getItem("sig") || "";
+  Promise.all([
+    fetch("app.js?t=" + Date.now(), { cache: "no-store" }).then(r => r.text()),
+    fetch("style.css?t=" + Date.now(), { cache: "no-store" }).then(r => r.text())
+  ]).then(function(parts) {
+    const newSig = parts[0].length + ":" + parts[1].length;
+    if (sig && sig !== newSig) {
+      localStorage.setItem("sig", newSig);
+      location.reload();
+    } else {
+      localStorage.setItem("sig", newSig);
+    }
+  }).catch(() => {});
+}
+checkUpdate();
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden) checkUpdate();
+});
