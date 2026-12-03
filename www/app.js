@@ -23,11 +23,42 @@ function resetTasbeeh() {
 }
 
 // الأذكار (ضيف عليها بنفسك)
-const azkar = [
-  { text: "سبحان الله وبحمده", times: 100 },
-  { text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير", times: 10 },
-  { text: "أستغفر الله وأتوب إليه", times: 100 }
-];
+const azkar = {
+  "أذكار الصباح": [
+    { text: "أصبحنا وأصبح الملك لله", times: 1 },
+    { text: "سبحان الله وبحمده", times: 100 }
+  ],
+  "أذكار المساء": [
+    { text: "أمسينا وأمسى الملك لله", times: 1 }
+  ],
+  "أذكار الصلاة": [
+    { text: "أستغفر الله", times: 3 }
+  ],
+  أذكار النوم": [
+    { text: "باسمك اللهم أموت وأحيا", times: 1 }
+  ]
+};
+
+const catsEl = document.getElementById("azkarCats");
+const listEl = document.getElementById("azkarList");
+
+Object.keys(azkar).forEach(name => {
+  const btn = document.createElement("button");
+  btn.className = "card";
+  btn.innerText = name;
+  btn.onclick = () => showCategory(name);
+  catsEl.appendChild(btn);
+});
+
+function showCategory(name) {
+  listEl.innerHTML = "<h3>" + name + "</h3>";
+  azkar[name].forEach(z => {
+    const box = document.createElement("div");
+    box.className = "zekr";
+    box.innerHTML = z.text + "<br>التكرار: " + z.times;
+    listEl.appendChild(box);
+  });
+}
 
 const listEl = document.getElementById("azkarList");
 azkar.forEach(z => {
