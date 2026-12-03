@@ -1,4 +1,3 @@
-// التنقل بين الصفحات
 let current = "home";
 history.replaceState({ id: "home" }, "");
 
@@ -13,7 +12,6 @@ function show(id, push = true) {
   }
 }
 
-// زرار الرجوع في الموبايل وزرار السهم
 window.addEventListener("popstate", function (e) {
   const id = e.state && e.state.id ? e.state.id : "home";
   show(id, false);
@@ -23,7 +21,6 @@ function goBack() {
   history.back();
 }
 
-// المسبحة (بتتحفظ في الموبايل)
 let count = Number(localStorage.getItem("count")) || 0;
 const numEl = document.getElementById("num");
 numEl.innerText = count;
@@ -40,7 +37,6 @@ function resetTasbeeh() {
   localStorage.setItem("count", count);
 }
 
-// الأذكار
 const azkar = {
   "أذكار الصباح": [
     { text: "أصبحنا وأصبح الملك لله", times: 1 },
@@ -78,7 +74,6 @@ function showCategory(name) {
     txt.innerText = z.text;
     box.appendChild(txt);
 
-    // عداد صغير جنب الذكر
     let left = z.times;
     const counter = document.createElement("button");
     counter.className = "counter";
@@ -99,7 +94,6 @@ function showCategory(name) {
   show("azkarView");
 }
 
-// تحديث تلقائي لما التطبيق يتغير
 function checkUpdate() {
   const sig = localStorage.getItem("sig") || "";
   Promise.all([
@@ -119,3 +113,33 @@ checkUpdate();
 document.addEventListener("visibilitychange", function () {
   if (!document.hidden) checkUpdate();
 });
+
+function checkUpdate() {
+  const sig = localStorage.getItem("sig") || "";
+  Promise.all([
+    fetch("app.js?t=" + Date.now(), { cache: "no-store" }).then(r => r.text()),
+    fetch("style.css?t=" + Date.now(), { cache: "no-store" }).then(r => r.text())
+  ]).then(function(parts) {
+    const newSig = parts[0].length + ":" + parts[1].length;
+    if (sig && sig !== newSig) {
+      localStorage.setItem("sig", newSig);
+      location.reload();
+    } else {
+      localStorage.setItem("sig", newSig);
+    }
+  }).catch(() => {});
+}
+checkUpdate();
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden) checkUpdate();
+});
+
+if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+  window.Capacitor.Plugins.App.addListener("backButton", function () {
+    if (current !== "home") {
+      goBack();
+    } else {
+      window.Capacitor.Plugins.App.minimizeApp();
+    }
+  });
+}
