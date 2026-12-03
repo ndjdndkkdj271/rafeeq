@@ -15,3 +15,5 @@ main { padding: 16px; }
 .counter { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: none; background: #d4a93c; color: #000; font-size: 16px; }
 .counter.done { background: #2e9e6b; color: #fff; }
 #back { top: 12px; right: 12px; bottom: auto; left: auto; }
+.prayerRow { display: flex; justify-content: space-between; background: #1b6b4f; border-radius: 12px; padding: 14px 18px; margin: 10px 0; font-size: 19px; }
+#cityInput { padding: 12px; font-size: 17px; border: none; border-radius: 10px; width: 80%; margin: 10px 0; text-align: center; }
