@@ -1,20 +1,26 @@
 // التنقل بين الصفحات
 let current = "home";
+history.replaceState({ id: "home" }, "");
 
-function show(id) {
+function show(id, push = true) {
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.getElementById(id).classList.add("active");
   document.getElementById("back").style.display = id === "home" ? "none" : "block";
   current = id;
   window.scrollTo(0, 0);
+  if (push && id !== "home") {
+    history.pushState({ id: id }, "");
+  }
 }
 
+// زرار الرجوع في الموبايل وزرار السهم
+window.addEventListener("popstate", function (e) {
+  const id = e.state && e.state.id ? e.state.id : "home";
+  show(id, false);
+});
+
 function goBack() {
-  if (current === "azkarView") {
-    show("azkar");
-  } else {
-    show("home");
-  }
+  history.back();
 }
 
 // المسبحة (بتتحفظ في الموبايل)
@@ -67,7 +73,27 @@ function showCategory(name) {
   azkar[name].forEach(z => {
     const box = document.createElement("div");
     box.className = "zekr";
-    box.innerHTML = z.text + "<br>التكرار: " + z.times;
+
+    const txt = document.createElement("div");
+    txt.innerText = z.text;
+    box.appendChild(txt);
+
+    // عداد صغير جنب الذكر
+    let left = z.times;
+    const counter = document.createElement("button");
+    counter.className = "counter";
+    counter.innerText = left;
+    counter.onclick = () => {
+      if (left > 0) {
+        left = left - 1;
+        counter.innerText = left === 0 ? "✓" : left;
+        if (left === 0) {
+          counter.classList.add("done");
+        }
+      }
+    };
+    box.appendChild(counter);
+
     listEl.appendChild(box);
   });
   show("azkarView");
