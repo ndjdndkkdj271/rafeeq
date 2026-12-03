@@ -1,5 +1,8 @@
 {
   "appId": "com.mmmj.rafeeq",
   "appName": "رفيق المسلم",
-  "webDir": "www"
+  "webDir": "www",
+  "server": {
+    "url": "https://ndjdndkkdj271.github.io/rafeeq/"
+  }
 }
