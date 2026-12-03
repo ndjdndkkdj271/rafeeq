@@ -32,8 +32,8 @@ const azkar = {
     { text: "أمسينا وأمسى الملك لله", times: 1 }
   ],
   "أذكار الصلاة": [
-    { text: "أستغفر الله", times: 3 }
-  ],
+    { text: "أستغفر الله", times: 3 } 
+  ]
   أذكار النوم": [
     { text: "باسمك اللهم أموت وأحيا", times: 1 }
   ]
@@ -67,3 +67,4 @@ azkar.forEach(z => {
   box.innerHTML = z.text + "<br>التكرار: " + z.times;
   listEl.appendChild(box);
 });
+ط
